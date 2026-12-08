@@ -12,7 +12,7 @@ html,body{background:#09090B;margin:0;font-family:Inter,ui-sans-serif,system-ui,
 .fade{animation:fd .3s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 input{outline:none}input:focus{box-shadow:0 0 0 1px #3B82F6}
 input[type=number]::-webkit-inner-spin-button{display:none}
-body{overflow-x:clip}button,a,select{touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
 input,textarea,select{font-size:16px!important}
 </style></head><body><div id="root"></div>
 <script>
@@ -104,7 +104,7 @@ let lo=Math.min(...vs),hi=Math.max(...vs);const sp=(hi-lo)||1;lo-=sp*.12;hi+=sp*
 const X=i=>pl+(d.length<2?.5:i/(d.length-1))*(W-pl-pr),Y=v=>pt+(1-(v-lo)/(hi-lo))*(hh-pt-pb),path=k=>d.map((x,i)=>x[k]==null?'':(i&&d[i-1][k]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join(' ');
 const mv=ev=>{const b=ev.currentTarget.getBoundingClientRect(),x=((ev.touches?ev.touches[0].clientX:ev.clientX)-b.left)/b.width*W;let bi=0,bd=1e9;d.forEach((_,i)=>{const q=Math.abs(X(i)-x);if(q<bd){bd=q;bi=i}});setHv(bi)};
 const q=hv!=null&&d[hv],tx=q?Math.min(Math.max(X(hv)-70,4),W-144):0;
-return h('svg',{viewBox:'0 0 '+W+' '+hh,className:'w-full select-none touch-pan-y',onMouseMove:mv,onTouchMove:mv,onMouseLeave:()=>setHv(null)},
+return h('svg',{viewBox:'0 0 '+W+' '+hh,className:'w-full',onMouseMove:mv,onTouchStart:mv,onClick:mv,onMouseLeave:()=>setHv(null)},
 [0,1,2,3].map(j=>{const v=lo+(hi-lo)*j/3;return h('g',{key:j},h('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'rgba(255,255,255,.06)'}),h('text',{x:pl-6,y:Y(v)+4,textAnchor:'end',fill:'#71717a',fontSize:11,className:'n'},fmt(v)))}),
 goal!=null&&h('g',null,h('line',{x1:pl,x2:W-pr,y1:Y(goal),y2:Y(goal),stroke:'#22C55E',strokeDasharray:'5 4'}),h('text',{x:W-pr,y:Y(goal)-5,textAnchor:'end',fill:'#22C55E',fontSize:11},'Goal '+goal)),
 tr&&h('path',{d:path('v'),fill:'none',stroke:'#3f3f46',strokeWidth:1}),h('path',{d:path(tr?'t':'v'),fill:'none',stroke:'#3B82F6',strokeWidth:2.5,strokeLinejoin:'round'}),
